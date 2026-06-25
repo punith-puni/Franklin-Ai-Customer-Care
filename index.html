@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franklin AI - Customer Care Assistant</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <div id="auth-view" class="view-container active">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-wrapper">
+          <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="24" fill="#0c66e4"/>
+            <rect x="25" y="32" width="50" height="40" rx="12" fill="white"/>
+            <circle cx="42" cy="48" r="5" fill="#0c66e4"/>
+            <circle cx="58" cy="48" r="5" fill="#0c66e4"/>
+            <path d="M42 60 C42 60 48 64 58 60" stroke="#0c66e4" stroke-width="4" stroke-linecap="round"/>
+            <line x1="50" y1="32" x2="50" y2="20" stroke="white" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="50" cy="18" r="6" fill="white"/>
+          </svg>
+        </div>
+        <h1>Franklin AI</h1>
+        <p>Customer Care Portal</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Welcome back</h2>
+        <p class="auth-subtitle">Enter your details to access the customer support assistant</p>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" required placeholder="name@example.com" value="customer@example.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" value="password123">
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p class="form-toggle">Don't have an account? <span id="toggle-to-signup">Sign up</span></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <h2>Create an account</h2>
+        <p class="auth-subtitle">Get instant answers for your orders and subscriptions</p>
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary">Create Account</button>
+        <p class="form-toggle">Already have an account? <span id="toggle-to-login">Sign in</span></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= APP VIEW ================= -->
+  <div id="app-view" class="view-container">
+    <div class="app-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" rx="24" fill="#0c66e4"/>
+              <rect x="25" y="32" width="50" height="40" rx="12" fill="white"/>
+              <circle cx="42" cy="48" r="5" fill="#0c66e4"/>
+              <circle cx="58" cy="48" r="5" fill="#0c66e4"/>
+              <path d="M42 60 C42 60 48 64 58 60" stroke="#0c66e4" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="32" x2="50" y2="20" stroke="white" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="18" r="6" fill="white"/>
+            </svg>
+            <div class="sidebar-title-group">
+              <span class="sidebar-title">Franklin AI</span>
+              <span class="sidebar-subtitle">Customer Care</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="new-chat-btn" id="new-conversation-btn">
+          <i data-lucide="plus"></i>
+          <span>New conversation</span>
+        </button>
+
+        <div class="sidebar-recent-section">
+          <span class="section-title">RECENT</span>
+          <div class="recent-conversations-list" id="recent-list">
+            <!-- Will be populated dynamically -->
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-action-btn" id="admin-btn">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Admin dashboard</span>
+            <i data-lucide="external-link" class="icon-suffix"></i>
+          </button>
+          <button class="sidebar-action-btn" id="settings-btn">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CHAT CONTAINER -->
+      <main class="chat-container">
+        <!-- CHAT HEADER -->
+        <header class="chat-header">
+          <div class="chat-agent-info">
+            <span class="status-dot"></span>
+            <span class="agent-name">Franklin AI</span>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" title="View details" id="header-details-btn">
+              <i data-lucide="package"></i>
+            </button>
+            <button class="header-btn" title="Clear conversation" id="header-clear-btn">
+              <i data-lucide="trash-2"></i>
+            </button>
+            <button class="header-btn" title="More options" id="header-options-btn">
+              <i data-lucide="more-horizontal"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- CHAT MESSAGES BODY -->
+        <div class="chat-messages" id="chat-messages-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- SUGGESTIONS & INPUT AREA -->
+        <div class="chat-input-area">
+          <div class="suggestion-chips" id="suggestion-chips">
+            <button class="chip" data-query="Track order">Track order</button>
+            <button class="chip" data-query="Return policy">Return policy</button>
+            <button class="chip" data-query="Cancel subscription">Cancel subscription</button>
+            <button class="chip" data-query="Report issue">Report issue</button>
+          </div>
+
+          <form class="message-form" id="message-form">
+            <div class="textarea-container">
+              <textarea 
+                id="message-input" 
+                placeholder="Ask Franklin AI anything..." 
+                rows="1"
+                required
+              ></textarea>
+              <button type="submit" class="send-btn" id="send-button" disabled>
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN DASHBOARD OVERLAY ================= -->
+  <div id="admin-overlay" class="modal-overlay">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <div class="header-title">
+          <i data-lucide="layout-dashboard"></i>
+          <h2>Admin Dashboard</h2>
+        </div>
+        <button class="modal-close" id="admin-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-title">Active Conversations</span>
+            <span class="stat-value" id="stat-active-conversations">1</span>
+            <span class="stat-trend positive">↑ Live</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Average Response Time</span>
+            <span class="stat-value">1.2s</span>
+            <span class="stat-trend positive">↓ 0.4s this week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Resolved Automatically</span>
+            <span class="stat-value" id="stat-resolved-rate">88%</span>
+            <span class="stat-trend positive">↑ 2% vs yesterday</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Simulated Model Load</span>
+            <span class="stat-value">4.2 ms</span>
+            <span class="stat-trend neutral">Optimal</span>
+          </div>
+        </div>
+
+        <div class="dashboard-content-split">
+          <div class="dashboard-panel">
+            <h3>Recent Queries Log</h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Query Category</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="queries-log-body">
+                  <!-- Will be populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-panel panel-small">
+            <h3>Support Agent Controls</h3>
+            <div class="control-group">
+              <label>System Mode</label>
+              <select class="form-input" id="admin-agent-mode">
+                <option value="auto">Fully Automated (Franklin AI)</option>
+                <option value="hybrid">Hybrid (Human Escalation)</option>
+                <option value="maintenance">Maintenance Mode</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Custom Bot Welcome message</label>
+              <textarea class="form-input" id="admin-custom-greeting" rows="3">Hi! I'm Franklin, your AI customer care assistant. I can help you track orders, answer policy questions, and resolve any issues. What can I help you with today?</textarea>
+            </div>
+            <button class="btn-primary" id="save-admin-settings">Save System Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS OVERLAY ================= -->
+  <div id="settings-overlay" class="modal-overlay">
+    <div class="settings-modal">
+      <div class="modal-header">
+        <div class="header-title">
+          <i data-lucide="settings"></i>
+          <h2>Settings</h2>
+        </div>
+        <button class="modal-close" id="settings-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-tabs">
+          <div class="settings-section">
+            <h3>User Account</h3>
+            <div class="form-group">
+              <label for="settings-username">Display Name</label>
+              <input type="text" id="settings-username" class="form-input" value="Customer Support User">
+            </div>
+            <div class="form-group">
+              <label for="settings-email">Email Address</label>
+              <input type="email" id="settings-email" class="form-input" readonly value="customer@example.com">
+            </div>
+          </div>
+
+          <hr class="settings-divider">
+
+          <div class="settings-section">
+            <h3>AI Preferences</h3>
+            <div class="form-group">
+              <label for="settings-tone">Agent Tone</label>
+              <select id="settings-tone" class="form-input">
+                <option value="helpful">Helpful & Conversational</option>
+                <option value="formal">Formal & Professional</option>
+                <option value="concise">Concise & Direct</option>
+              </select>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="settings-sound" checked>
+              <label for="settings-sound">Enable notification sound effects</label>
+            </div>
+          </div>
+
+          <hr class="settings-divider">
+
+          <div class="settings-section actions-section">
+            <h3>System Actions</h3>
+            <div class="settings-action-row">
+              <div>
+                <h4>Clear Conversations</h4>
+                <p>Delete all message history stored in local storage</p>
+              </div>
+              <button class="btn-danger" id="clear-all-history-btn">Clear History</button>
+            </div>
+            <div class="settings-action-row">
+              <div>
+                <h4>Log Out</h4>
+                <p>Disconnect and return to the login screen</p>
+              </div>
+              <button class="btn-secondary" id="logout-btn">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
